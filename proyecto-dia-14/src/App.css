@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+:root {
+  --bg-main: #2f3e46;
+  --text-main: #ffffff;
+  --accent: #00ff99;
+  --button-bg: #0b6e4f;
+  --button-hover: #095c42;
+  --border-input: #c3d8d6;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(
+    circle at top,
+    #3a5a6b 0%,
+    #1b263b 40%,
+    #0d1b2a 100%
+  );
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.instruccion {
+  margin: 0.8rem 0 1.2rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #00ff99;
+
+  text-shadow:
+    0 0 6px rgba(0, 255, 153, 0.6),
+    0 0 14px rgba(0, 255, 153, 0.45),
+    0 0 28px rgba(0, 255, 153, 0.25);
+
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.juego {
+  margin-top: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.juego.acierto {
+  animation: bounce 0.6s ease;
+}
+
+.juego.error {
+  animation: shake 0.6s ease;
+}
+
+h1 {
+  font-family: 'Orbitron', fantasy;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: 6px;
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 5px rgba(0, 255, 153, 0.6),
+    0 0 15px rgba(0, 255, 153, 0.4),
+    0 0 30px rgba(0, 255, 153, 0.2);
+  animation: glow 2.5s ease-in-out infinite alternate;
+}
+
+hr {
+  width: 60%;
+  max-width: 300px;
+  height: 2px;
+  border: none;
+  margin: 0.5rem auto 1.2rem;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #00ff99,
+    transparent
+  );
+}
+
+p {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.6rem;
+}
+
+img {
+  width: 180px;
+  margin: 1rem 0;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+}
+
+input {
+  border-radius: 10px;
+  border: 2px solid var(--border-input);
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.6rem;
+  width: min(300px, 80%);
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input.acierto {
+  border-color: #00ff99;
+  box-shadow: 0 0 12px rgba(0, 255, 153, 0.7);
+}
+
+.input.error {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 12px rgba(255, 77, 77, 0.7);
+}
+
+.input.acierto:focus {
+  box-shadow: 0 0 18px rgba(0, 255, 153, 0.9);
+}
+
+.input.error:focus {
+  box-shadow: 0 0 18px rgba(255, 77, 77, 0.9);
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 255, 153, 0.4);
+}
+
+input::placeholder {
+  color: white;
+}
+
+button {
+  margin-top: 1rem;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    var(--button-bg),
+    var(--button-hover)
+  );
+  width: min(300px, 80%);
+  height: 2.4rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.mensaje {
+  margin-top: 0.8rem;
+  font-weight: bold;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.1); }
+  60%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-6px); }
+  50%  { transform: translateX(6px); }
+  75%  { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 5px rgba(0, 255, 153, 0.4),
+      0 0 15px rgba(0, 255, 153, 0.3);
+  }
+  to {
+    text-shadow:
+      0 0 10px rgba(0, 255, 153, 0.8),
+      0 0 25px rgba(0, 255, 153, 0.6);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
